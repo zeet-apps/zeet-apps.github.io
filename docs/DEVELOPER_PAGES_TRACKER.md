@@ -69,4 +69,10 @@ Publish to `main` and verify the live HTML against the commit.
 Requirement: Show Tidewatchers in the main app grid and on the beta page. Android testers can request access, opt in and open the exact Google Play listing supplied by the owner. Use the existing Tidewatchers information and privacy URLs. Add the iOS link when the owner supplies it.
 
 - [x] Updated the home and beta pages. Python HTMLParser and Pillow checks verified relative links, the app-grid card, the access email template, both Google Play destinations, the PNG and preservation of all existing beta links. Compared the privacy policy byte-for-byte to `origin/main`. `git diff --check` passed.
-- Publish to GitHub Pages and verify the public pages. Add the Tidewatchers TestFlight link once available.
+- Published as `bf19114`. The live home and beta pages, icon and privacy policy returned HTTP 200 and matched their committed copies. Add the Tidewatchers TestFlight link once available.
+
+## WEB-016 — Tidewatchers app page (2026-11-26)
+
+Requirement: Give visitors a fuller overview of the current Android beta with gameplay details, real screenshots and clear paths to beta access, support and privacy. Keep the app's site source and published copy aligned.
+
+- [x] Added a responsive gameplay overview, three genuine Android beta screenshots, Android access links and the refreshed icon. Python HTMLParser and Pillow checks passed for page links, fragment targets, alt text, image dimensions and byte-for-byte canonical copies. `git diff --check` passed. Next: verify the known URLs after GitHub Pages deploys this commit.

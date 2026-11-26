@@ -27,3 +27,5 @@ See docs/DEVELOPER_PAGES_TRACKER.md.
 - [x] WEB-014 Separate Android access requests from the Google Play and TestFlight join buttons
 
 - [x] WEB-015 Tidewatchers home card and Android closed beta access
+
+- [x] WEB-016 Expanded Tidewatchers app page with gameplay screenshots and beta access
