@@ -10,10 +10,11 @@ each app, so **do not rename the folders**.
 | ZeetQuest: Quiz for All | <https://zeet-apps.github.io/zeetquest/> | <https://zeet-apps.github.io/zeetquest/privacy/> |
 | Music Note Trainer | <https://zeet-apps.github.io/music-note-trainer/> | <https://zeet-apps.github.io/music-note-trainer/privacy/> |
 | ZeetRecall | <https://zeet-apps.github.io/recall/> | <https://zeet-apps.github.io/recall/privacy/> |
+| Tidewatchers | <https://zeet-apps.github.io/tidewatchers/> | <https://zeet-apps.github.io/tidewatchers/privacy/> |
 
 `kids-brain-boost/` (the app's former name, Brain Boost) is kept only as a browser redirect to `zeetquest/` so old store and policy links keep working. It is not a separate app.
 
-The [beta testing page](https://zeet-apps.github.io/beta/) lists Ragafy, ZeetRecall and Againlings. iPhone testers join through public TestFlight links. Android testers request access by emailing their Google Play address, then join through the Google Play test link after confirmation.
+The [beta testing page](https://zeet-apps.github.io/beta/) lists Ragafy, ZeetRecall, Againlings and Tidewatchers. Public TestFlight links are available for Ragafy, ZeetRecall and Againlings. Android testers request access by emailing their Google Play address, then join through the Google Play test link after confirmation.
 
 Landing page: <https://zeet-apps.github.io/> · Contact: zeetforfun@gmail.com
 

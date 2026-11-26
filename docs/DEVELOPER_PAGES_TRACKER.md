@@ -63,3 +63,10 @@ Requirement: Each app offers a separate email step to request Android access usi
 Evidence: Python `HTMLParser` checks passed for all three request templates, their position before the Join buttons, all six existing store destinations, public iPhone access and help, and relative paths. `git diff --check` passed. This static site has no analyzer or test suite.
 
 Publish to `main` and verify the live HTML against the commit.
+
+## WEB-015 — Tidewatchers Android closed beta (2026-11-26)
+
+Requirement: Show Tidewatchers in the main app grid and on the beta page. Android testers can request access, opt in and open the exact Google Play listing supplied by the owner. Use the existing Tidewatchers information and privacy URLs. Add the iOS link when the owner supplies it.
+
+- [x] Updated the home and beta pages. Python HTMLParser and Pillow checks verified relative links, the app-grid card, the access email template, both Google Play destinations, the PNG and preservation of all existing beta links. Compared the privacy policy byte-for-byte to `origin/main`. `git diff --check` passed.
+- Publish to GitHub Pages and verify the public pages. Add the Tidewatchers TestFlight link once available.

@@ -25,3 +25,5 @@ See docs/DEVELOPER_PAGES_TRACKER.md.
 - [x] WEB-013 Public TestFlight links with clear availability and email support on the beta page
 
 - [x] WEB-014 Separate Android access requests from the Google Play and TestFlight join buttons
+
+- [x] WEB-015 Tidewatchers home card and Android closed beta access
