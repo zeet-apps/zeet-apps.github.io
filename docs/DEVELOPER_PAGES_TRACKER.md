@@ -87,4 +87,7 @@ and every button works for its audience. Source requirements and the status read
   link; Android access request before joining; Play link added for Music Note Trainer; links to unlisted Play pages removed.
 
 Evidence: `python3 scripts/check_site.py` failed first (6 of 7), then 7 passed. Local preview viewed at 375 px (light) and
-1100 px (dark); no page scrolls sideways at 375 px. Not published. The Tidewatchers screenshots are from an earlier beta.
+1100 px (dark); no page scrolls sideways at 375 px. The Tidewatchers screenshots are from an earlier beta.
+
+Publication: the owner approved; `4bffe0c` was pushed to `main`. GitHub Pages reported it built and all eight pages
+matched the commit byte for byte.
