@@ -7,7 +7,8 @@ Usage (from the repository root, no dependencies):
 STATUS below is the one place that says where each app is available. When a
 release changes it, edit STATUS first, run this script, then fix the pages it
 names. Labels: Live (in the store), Public beta (anyone can join), Closed beta
-(request access), Coming soon, and None for a platform with no version.
+(request access), In review (TestFlight link posted, Apple has not approved it yet), Coming soon, and None for
+a platform with no version.
 It reads local files only and does not check that store links answer.
 """
 
@@ -17,6 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LIVE, PUBLIC, CLOSED, SOON = 'Live', 'Public beta', 'Closed beta', 'Coming soon'
+REVIEW = 'In review'
+AFTER_APPROVAL = 'opens once Apple approves'
 
 # folder: (Android, iPhone) as shown on the home page cards, in card order.
 STATUS = {
@@ -25,7 +28,7 @@ STATUS = {
     'music-note-trainer': (LIVE, None),
     'recall': (CLOSED, PUBLIC),
     'againlings': (CLOSED, PUBLIC),
-    'tidewatchers': (CLOSED, SOON),
+    'tidewatchers': (CLOSED, REVIEW),
 }
 
 PLAY = 'https://play.google.com/store/apps/details?id='
@@ -41,6 +44,7 @@ TESTFLIGHT = {
     'ragafy': 'https://testflight.apple.com/join/hSA429pU',
     'recall': 'https://testflight.apple.com/join/e6rQhamm',
     'againlings': 'https://testflight.apple.com/join/pRqDkV6v',
+    'tidewatchers': 'https://testflight.apple.com/join/XbZV762N',
 }
 
 
@@ -90,8 +94,10 @@ class SiteStatus(unittest.TestCase):
                 self.assertIn(PLAY + PACKAGES[folder], links, folder)
             if android == CLOSED:
                 self.assertTrue(any(l.startswith(f'../beta/#{folder}') for l in links), folder)
-            if iphone == PUBLIC:
+            if iphone in (PUBLIC, REVIEW):
                 self.assertIn(TESTFLIGHT[folder], links, folder)
+            if iphone == REVIEW:
+                self.assertIn(AFTER_APPROVAL, page, folder)
             if iphone == LIVE:
                 self.assertTrue(any(l.startswith('https://apps.apple.com/') for l in links), folder)
 
@@ -104,9 +110,11 @@ class SiteStatus(unittest.TestCase):
             join = card.index('2. Join on Android')
             self.assertLess(request, join, folder)
             self.assertIn(f'https://play.google.com/apps/testing/{PACKAGES[folder]}', hrefs(card))
-            self.assertEqual(TESTFLIGHT.get(folder) in hrefs(card), iphone == PUBLIC, folder)
+            self.assertEqual(TESTFLIGHT.get(folder) in hrefs(card), iphone in (PUBLIC, REVIEW), folder)
             if iphone == SOON:
                 self.assertIn('Coming soon', card, folder)
+            if iphone == REVIEW:
+                self.assertIn(AFTER_APPROVAL, card, folder)
 
     def test_ragafy_beta_is_named_full_and_free_needs_no_invitation(self):
         card = beta_card('ragafy')

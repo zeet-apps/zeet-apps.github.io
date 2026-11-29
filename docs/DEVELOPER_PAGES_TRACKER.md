@@ -91,3 +91,13 @@ Evidence: `python3 scripts/check_site.py` failed first (6 of 7), then 7 passed. 
 
 Publication: the owner approved; `4bffe0c` was pushed to `main`. GitHub Pages reported it built and all eight pages
 matched the commit byte for byte.
+
+## WEB-018 — Tidewatchers iPhone beta (2026-11-28)
+
+Requirement (owner): offer Tidewatchers to external iPhone testers and update the pages. Build 1.1.0 (4) was
+submitted to Beta App Review on 2026-11-28, so the pages say **In review** and that the invitation opens once Apple
+approves. Source requirements: `tidewatchers/docs/PHASE25_TRACKER.md`.
+
+- [ ] Invitation link and review note on the home, beta and app pages; published.
+- [ ] After approval: change the label to **Public beta** and remove the review note.
+

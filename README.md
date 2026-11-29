@@ -14,14 +14,14 @@ each app, so **do not rename the folders**.
 
 `kids-brain-boost/` (the app's former name, Brain Boost) is kept only as a browser redirect to `zeetquest/` so old store and policy links keep working. It is not a separate app.
 
-The [beta testing page](https://zeet-apps.github.io/beta/) lists Ragafy, ZeetRecall, Againlings and Tidewatchers. Public TestFlight links are available for Ragafy, ZeetRecall and Againlings. Android testers request access by emailing their Google Play address, then join through the Google Play test link after confirmation.
+The [beta testing page](https://zeet-apps.github.io/beta/) lists Ragafy, ZeetRecall, Againlings and Tidewatchers. Public TestFlight links are available for Ragafy, ZeetRecall and Againlings; the Tidewatchers link opens once Apple approves its first external build. Android testers request access by emailing their Google Play address, then join through the Google Play test link after confirmation.
 
 Landing page: <https://zeet-apps.github.io/> · Contact: zeetforfun@gmail.com
 
 ## App status
 
-Every page states availability per platform with the same labels: **Live**, **Public beta**, **Closed beta**, **Coming
-soon**. The table of what is where is `STATUS` in [scripts/check_site.py](scripts/check_site.py): change it first when a
+Every page states availability per platform with the same labels: **Live**, **Public beta**, **Closed beta**, **In review**,
+**Coming soon**. The table of what is where is `STATUS` in [scripts/check_site.py](scripts/check_site.py): change it first when a
 release changes availability, then fix the pages and run:
 
 ```bash
