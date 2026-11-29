@@ -21,12 +21,29 @@
   a.app { display:block; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:16px 20px; margin-top:16px; text-decoration:none; color:var(--ink); }
   a.app strong { color:var(--accent); font-size:19px; }
   nav, footer { font-size:15px; margin-top:32px; }
+  .where { list-style:none; padding:0; margin:12px 0; background:var(--card); border:1px solid var(--line); border-radius:20px; }
+  .where li { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:12px 18px; border-top:1px solid var(--line); color:var(--ink); }
+  .where li:first-child { border-top:0; }
+  .where b { min-width:130px; color:var(--heading); }
+  .state { min-width:112px; text-align:center; font-size:13px; font-weight:700; padding:2px 10px; border-radius:999px; border:1px solid transparent; }
+  .state.live { background:var(--accent); color:var(--page); }
+  .state.beta { border-color:var(--warm); color:var(--warm); }
+  .state.soon, .state.none { border-color:var(--muted); border-style:dashed; color:var(--muted); }
+  :root { --warm:#9C5416; }
+  @media (prefers-color-scheme: dark) { :root { --warm:#E3A261; } }
 </style>
 </head>
 <body>
 <main>
   <h1>Music Note Trainer</h1>
   <p>Learn music staff notation through interactive lessons.</p>
+  <section id="availability" aria-labelledby="availability-h">
+    <h2 id="availability-h">Where to get it</h2>
+    <ul class="where">
+      <li><b>Android</b> <span class="state live">Live</span> <a href="https://play.google.com/store/apps/details?id=com.musicnotetrainer.music_note_trainer">Get it on Google Play</a></li>
+      <li><b>iPhone and iPad</b> <span class="state none">Not available</span></li>
+    </ul>
+  </section>
   <h2>About</h2>
   <p>Music Note Trainer helps children aged 5 and up learn to read notes on the staff, level by level.</p>
   <ul>

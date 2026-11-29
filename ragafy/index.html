@@ -39,7 +39,20 @@
   }
   .button small { font-weight: 500; font-size: 13px; opacity: .85; }
   .button.primary { background: var(--gold); color: var(--on-gold); }
-  .button.soon { background: rgba(255,255,255,.10); color: #FBF7F0; border: 1px solid rgba(255,255,255,.28); cursor: default; }
+  .button.secondary { background: rgba(255,255,255,.10); color: #FBF7F0; border: 1px solid rgba(255,255,255,.45); }
+
+  .availability { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .platform { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 20px; }
+  .platform h3 { margin: 0 0 4px; font-size: 20px; }
+  .platform ul { list-style: none; margin: 0; padding: 0; }
+  .platform li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+  .platform li:first-child { border-top: 0; }
+  .platform b { display: block; color: var(--heading); }
+  .platform a { display: inline-block; padding: 2px 0; }
+  .state { flex: none; min-width: 108px; text-align: center; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid transparent; }
+  .state.live { background: var(--gold); color: var(--on-gold); }
+  .state.beta { border-color: var(--gold); color: var(--gold); }
+  .state.soon { border-color: var(--muted); border-style: dashed; color: var(--muted); }
 
   h2 { font-size: 28px; margin: 56px 0 8px; }
   .lead { color: var(--muted); margin: 0 0 20px; max-width: 700px; }
@@ -59,7 +72,7 @@
   .ragas span { color: var(--muted); font-size: 14px; }
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
   @media (max-width: 720px) {
-    .split, .split.phone { grid-template-columns: 1fr; }
+    .split, .split.phone, .availability { grid-template-columns: 1fr; }
     .hero h1 { font-size: 38px; }
     .hero .tagline { font-size: 21px; }
     .button { width: 100%; }
@@ -75,11 +88,28 @@
     <p>Carnatic lessons in every raga, at any Sa: videos to sing along with and play on a
     keyboard, and a free app to hear each lesson and follow it note by note.</p>
     <div class="buttons">
-      <a class="button primary" id="google-play" href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Get it on Google Play<small>Free for Android</small></a>
-      <a class="button primary" id="youtube" href="https://www.youtube.com/@RagafyApp">Watch on YouTube<small>@RagafyApp</small></a>
-      <span class="button soon" id="app-store">App Store<small>Coming soon</small></span>
+      <a class="button primary" id="google-play" href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Get it on Google Play<small>Android · Ragafy Free · Available now</small></a>
+      <a class="button primary" id="testflight" href="https://testflight.apple.com/join/hSA429pU">Join the iPhone beta<small>TestFlight · Ragafy Full (beta)</small></a>
+      <a class="button secondary" id="youtube" href="https://www.youtube.com/@RagafyApp">Watch on YouTube<small>@RagafyApp</small></a>
     </div>
   </header>
+
+  <section class="availability" id="availability" aria-label="Where to get Ragafy">
+    <div class="platform">
+      <h3>Android</h3>
+      <ul>
+        <li><span class="state live">Live</span> <span><b>Ragafy Free</b><a href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Get it on Google Play</a></span></li>
+        <li><span class="state beta">Closed beta</span> <span><b>Ragafy Full</b><a href="../beta/#ragafy">Request access</a></span></li>
+      </ul>
+    </div>
+    <div class="platform">
+      <h3>iPhone and iPad</h3>
+      <ul>
+        <li><span class="state beta">Public beta</span> <span><b>Ragafy Full</b><a href="https://testflight.apple.com/join/hSA429pU">Join on TestFlight</a></span></li>
+        <li><span class="state soon">Coming soon</span> <span><b>Ragafy Free</b>On the App Store</span></li>
+      </ul>
+    </div>
+  </section>
 
   <h2>Lesson videos</h2>
   <p class="lead">Free on YouTube. Each exercise is sung in swaras while the melody flows as a river,
@@ -95,7 +125,7 @@
   </div>
 
   <h2>The Ragafy app</h2>
-  <p class="lead">Free <a href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">on Google Play</a> for Android; coming soon to iPhone and iPad.
+  <p class="lead">Free <a href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">on Google Play</a> for Android; the App Store version is coming soon.
   A video plays at one Sa and tempo; the app plays each lesson at yours.</p>
   <div class="split phone">
     <ul class="points">
@@ -107,6 +137,21 @@
     </ul>
     <div class="frame phone"><img src="app.jpg" alt="The Ragafy app playing Sarali Varisai, with the melody on a pitch lane" width="414" height="900"></div>
   </div>
+
+  <section id="full-beta">
+    <h2>Ragafy Full (beta)</h2>
+    <p class="lead">Everything in Ragafy Free, plus singing practice. It is free to try during the
+    beta and is not on sale yet.</p>
+    <ul class="points">
+      <li>Sing a lesson and see your pitch against every swara</li>
+      <li>Review each attempt note by note; optional recordings stay on your phone</li>
+      <li>See the lessons on an animated keyboard with swaras and fingering</li>
+      <li>Swara Drills and your own practice plans</li>
+    </ul>
+    <p class="lead" style="margin-top:16px">On Android the beta installs over Ragafy Free. To go
+    back, leave the test, then uninstall and reinstall; uninstalling can erase your practice
+    history. <a href="../beta/#ragafy">How to join the beta</a></p>
+  </section>
 
   <section class="card" id="practise">
     <h2>How to practise</h2>

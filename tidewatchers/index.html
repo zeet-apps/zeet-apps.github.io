@@ -33,7 +33,11 @@
     .hero { border-block: 1px solid var(--line); background: radial-gradient(ellipse at 78% 70%, #21404a 0, transparent 55%), #211329; }
     .hero-inner { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.5rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 8vw, 5.2rem); }
     .hero-copy { display: grid; gap: 1rem; justify-items: start; }
-    .status { color: var(--amber); font-size: .84rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .where { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+    .where li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; font-size: .92rem; }
+    .where b { min-width: 8.5rem; }
+    .state { min-width: 7rem; text-align: center; font-size: .8rem; font-weight: 700; padding: .1rem .6rem; border: 1px solid var(--amber); border-radius: 999px; color: var(--amber); }
+    .state.soon { border-style: dashed; border-color: var(--muted); color: var(--muted); }
     .lede { font-size: clamp(1.02rem, 2.5vw, 1.24rem); max-width: 44ch; }
     .cover { display: block; width: min(100%, 21rem); height: auto; justify-self: end; border: 1px solid #735265; border-radius: 22%; box-shadow: 0 1.25rem 3rem #100815b3; }
     .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: .55rem 1.05rem; border: 1px solid var(--amber); border-radius: .65rem; background: var(--amber); color: #221329; font-weight: 750; text-decoration: none; }
@@ -74,8 +78,11 @@
     <header class="hero">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="status">Android closed beta</p>
           <h1>Tidewatchers</h1>
+          <ul class="where" aria-label="Availability">
+            <li><b>Android</b> <span class="state beta">Closed beta</span></li>
+            <li><b>iPhone and iPad</b> <span class="state soon">Coming soon</span></li>
+          </ul>
           <p class="lede">The Wardens have closed the quay. Guide Mia and Ben through a lantern-lit harbor and get them both aboard the last ferry.</p>
           <div class="actions">
             <a class="button" href="../beta/#tidewatchers">Get Android beta access</a>
@@ -100,7 +107,7 @@
           </article>
           <article class="feature">
             <h3>Improve your runs</h3>
-            <p>Play 20 missions across two stages in the current beta. Earn stars, beat your best times, and pick up where you left off.</p>
+            <p>Play 30 missions in three story chapters in the current beta. Earn stars, beat your best times, and pick up where you left off.</p>
           </article>
         </div>
       </section>
@@ -117,8 +124,8 @@
             <figcaption><strong>Mission briefing.</strong> Read the objective and controls before you move.</figcaption>
           </figure>
           <figure>
-            <a href="images/stages.webp"><img src="images/stages.webp" alt="Stage selection showing Harbor Quay and Lantern Market" width="540" height="960" loading="lazy"></a>
-            <figcaption><strong>Stages.</strong> Start in Harbor Quay and unlock Lantern Market by finishing the first stage.</figcaption>
+            <a href="images/stages.webp"><img src="images/stages.webp" alt="Stage selection screen from an earlier beta build" width="540" height="960" loading="lazy"></a>
+            <figcaption><strong>Chapters.</strong> Missions are grouped into chapters that open as you progress.</figcaption>
           </figure>
         </div>
       </section>
@@ -129,7 +136,6 @@
           <p>Request access with the email you use for Google Play. Once we confirm your access, opt in and install with that same Google account.</p>
           <div class="actions">
             <a class="button" href="../beta/#tidewatchers">Request access and opt in</a>
-            <a href="https://play.google.com/store/apps/details?id=org.zeetapps.tidewatchers">Open in Google Play</a>
           </div>
         </div>
         <div>

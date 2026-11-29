@@ -33,6 +33,16 @@
   .tutorials p { font-size:15px; }
   @media (max-width:600px) { .tutorials { grid-template-columns:minmax(0,1fr); max-width:350px; margin-inline:auto; } }
   nav, footer { font-size:15px; margin-top:32px; }
+  .where { list-style:none; padding:0; margin:12px 0; background:var(--card); border:1px solid var(--line); border-radius:20px; }
+  .where li { display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:12px 18px; border-top:1px solid var(--line); color:var(--ink); }
+  .where li:first-child { border-top:0; }
+  .where b { min-width:130px; color:var(--heading); }
+  .state { min-width:112px; text-align:center; font-size:13px; font-weight:700; padding:2px 10px; border-radius:999px; border:1px solid transparent; }
+  .state.live { background:var(--accent); color:var(--page); }
+  .state.beta { border-color:var(--warm); color:var(--warm); }
+  .state.soon, .state.none { border-color:var(--muted); border-style:dashed; color:var(--muted); }
+  :root { --warm:#9C5416; }
+  @media (prefers-color-scheme: dark) { :root { --warm:#E3A261; } }
 </style>
 </head>
 <body>
@@ -40,6 +50,13 @@
   <h1>ZeetRecall</h1>
   <p>Save the link. Keep your thoughts. Find it when you need it.</p>
   <p>A save-for-later app by <strong>Balaji Sivakumar</strong>, an independent developer in Canada publishing as Zeet Apps.</p>
+  <section id="availability" aria-labelledby="availability-h">
+    <h2 id="availability-h">Where to get it</h2>
+    <ul class="where">
+      <li><b>Android</b> <span class="state beta">Closed beta</span> <a href="../beta/#recall">Request access</a></li>
+      <li><b>iPhone and iPad</b> <span class="state beta">Public beta</span> <a href="https://testflight.apple.com/join/e6rQhamm">Join on TestFlight</a></li>
+    </ul>
+  </section>
   <h2>A home for the links you want to revisit</h2>
   <p>Share a link from your browser or another app, or paste it directly into ZeetRecall. Add a personal note and tags to remember why it matters. Browse by source or tag, search your collection, and open the original page when you're ready.</p>
   <ul>

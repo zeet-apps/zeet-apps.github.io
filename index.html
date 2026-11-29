@@ -6,7 +6,7 @@
 <title>Zeet Apps</title>
 <meta name="description" content="Independent apps by Balaji Sivakumar in Canada, with app information, privacy policies and support.">
 <style>
-  :root { --page:#F4EDE2; --card:#FBF7F0; --ink:#2B2520; --muted:#625950; --heading:#1B3F3B; --accent:#1F5A55; --line:#DCD1C0; --onaccent:#FFFFFF; --hero1:#E6F0EA; --hero2:#F4EDE2; --warm:#B5651D; --chip:#E4EEE9; --chipink:#1B3F3B; }
+  :root { --page:#F4EDE2; --card:#FBF7F0; --ink:#2B2520; --muted:#625950; --heading:#1B3F3B; --accent:#1F5A55; --line:#DCD1C0; --onaccent:#FFFFFF; --hero1:#E6F0EA; --hero2:#F4EDE2; --warm:#9C5416; --chip:#E4EEE9; --chipink:#1B3F3B; }
   @media (prefers-color-scheme: dark) {
     :root { --page:#132120; --card:#1C2C2A; --ink:#ECE4D6; --muted:#B8AE9F; --heading:#F1E6D0; --accent:#7FC4B7; --line:#334542; --onaccent:#132120; --hero1:#1B3532; --hero2:#132120; --warm:#E3A261; --chip:#26403C; --chipink:#CFE9E2; }
   }
@@ -34,6 +34,8 @@
   .app span.d { display:block; color:var(--muted); font-size:16px; margin:4px 0 8px; }
   .chip { display:inline-block; font-size:13px; font-weight:600; padding:2px 10px; border-radius:999px; background:var(--chip); color:var(--chipink); }
   .chip.beta { background:transparent; border:1px solid var(--warm); color:var(--warm); }
+  .chip.soon { background:transparent; border:1px dashed var(--muted); color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
   .beta-band { margin-top:40px; background:var(--card); border:2px dashed var(--line); border-radius:24px; padding:28px 24px; display:flex; flex-wrap:wrap; gap:16px 28px; align-items:center; justify-content:space-between; }
   .beta-band p { margin:0; max-width:520px; }
   .about { padding-bottom:8px; }
@@ -53,21 +55,21 @@
 <main class="wrap">
   <section id="apps" aria-labelledby="apps-h">
     <h2 id="apps-h">Our apps</h2>
-    <p class="sub">Each app has its own page with features, screenshots, support and privacy policy.</p>
+    <p class="sub">Each app has its own page with features, support and privacy policy. <b>Live</b>: in the store now. <b>Public beta</b>: anyone can join. <b>Closed beta</b>: request access.</p>
     <div class="grid">
-      <a class="app" href="ragafy/"><img class="thumb" src="ragafy/icon.png" alt="" width="88" height="88"><span><strong>Ragafy</strong><span class="d">Carnatic lessons you can sing, see and play, with pitch feedback.</span><span class="chip beta">Coming soon · in beta</span></span></a>
-      <a class="app" href="recall/"><img class="thumb" src="recall/images/01-sources.webp" alt="" width="88" height="88" loading="lazy"><span><strong>ZeetRecall</strong><span class="d">Save links from any app, add notes and tags, and find them later.</span><span class="chip beta">Coming soon · in beta</span></span></a>
-      <a class="app" href="againlings/"><img class="thumb" src="againlings/images/01-team-up.webp" alt="" width="88" height="88" loading="lazy"><span><strong>Againlings</strong><span class="d">A friendly ghost platformer. Every run you finish becomes a ghost that helps in the next.</span><span class="chip beta">Coming soon · in beta</span></span></a>
-      <a class="app" href="tidewatchers/"><img class="thumb" src="tidewatchers/icon.png" alt="" width="88" height="88" loading="lazy"><span><strong>Tidewatchers</strong><span class="d">Guide Mia and Ben past the harbor Wardens to the last ferry in this top-down stealth tactics game.</span><span class="chip beta">Android closed beta</span></span></a>
-      <a class="app" href="zeetquest/"><img class="thumb" src="zeetquest/icon.png" alt="" width="88" height="88"><span><strong>ZeetQuest: Quiz for All</strong><span class="d">Animals, countries, science, maths, history and more. Free quizzes, offline and without ads.</span><span class="chip">On Google Play and App Store</span></span></a>
-      <a class="app" href="music-note-trainer/"><span class="thumb" aria-hidden="true">♪</span><span><strong>Music Note Trainer</strong><span class="d">Learn music staff notation through interactive lessons.</span><span class="chip">Learn more</span></span></a>
+      <a class="app" href="ragafy/"><img class="thumb" src="ragafy/icon.png" alt="" width="88" height="88"><span><strong>Ragafy</strong><span class="d">Carnatic lessons to hear and follow note by note, with lesson videos to sing along with.</span><span class="chips"><span class="chip">Android · Live</span><span class="chip beta">iPhone · Public beta</span></span></span></a>
+      <a class="app" href="zeetquest/"><img class="thumb" src="zeetquest/icon.png" alt="" width="88" height="88"><span><strong>ZeetQuest: Quiz for All</strong><span class="d">Animals, countries, science, maths, history and more. Free quizzes, offline and without ads.</span><span class="chips"><span class="chip">Android · Live</span><span class="chip">iPhone · Live</span></span></span></a>
+      <a class="app" href="music-note-trainer/"><span class="thumb" aria-hidden="true">♪</span><span><strong>Music Note Trainer</strong><span class="d">Learn music staff notation through interactive lessons.</span><span class="chips"><span class="chip">Android · Live</span></span></span></a>
+      <a class="app" href="recall/"><img class="thumb" src="recall/images/01-sources.webp" alt="" width="88" height="88" loading="lazy"><span><strong>ZeetRecall</strong><span class="d">Save links from any app, add notes and tags, and find them later.</span><span class="chips"><span class="chip beta">Android · Closed beta</span><span class="chip beta">iPhone · Public beta</span></span></span></a>
+      <a class="app" href="againlings/"><img class="thumb" src="againlings/images/01-team-up.webp" alt="" width="88" height="88" loading="lazy"><span><strong>Againlings</strong><span class="d">A friendly ghost platformer. Every run you finish becomes a ghost that helps in the next.</span><span class="chips"><span class="chip beta">Android · Closed beta</span><span class="chip beta">iPhone · Public beta</span></span></span></a>
+      <a class="app" href="tidewatchers/"><img class="thumb" src="tidewatchers/icon.png" alt="" width="88" height="88" loading="lazy"><span><strong>Tidewatchers</strong><span class="d">Guide Mia and Ben past the harbor Wardens to the last ferry in this top-down stealth tactics game.</span><span class="chips"><span class="chip beta">Android · Closed beta</span><span class="chip soon">iPhone · Coming soon</span></span></span></a>
     </div>
   </section>
 
   <aside class="beta-band" aria-labelledby="beta-h">
     <div>
       <h2 id="beta-h">Help test what's next</h2>
-      <p>Try Ragafy, ZeetRecall and Againlings on Android or iPhone, or join the Tidewatchers Android closed beta.</p>
+      <p>Try Ragafy Full, ZeetRecall and Againlings on Android or iPhone, or join the Tidewatchers Android closed beta.</p>
     </div>
     <a class="btn ghost" href="beta/">Join the beta</a>
   </aside>

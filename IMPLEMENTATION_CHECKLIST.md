@@ -29,3 +29,5 @@ See docs/DEVELOPER_PAGES_TRACKER.md.
 - [x] WEB-015 Tidewatchers home card and Android closed beta access
 
 - [x] WEB-016 Expanded Tidewatchers app page with gameplay screenshots and beta access
+
+- [x] WEB-017 Clear availability per platform on the home, beta and app pages, with `scripts/check_site.py` (not published yet)

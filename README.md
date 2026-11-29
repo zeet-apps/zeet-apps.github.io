@@ -18,6 +18,19 @@ The [beta testing page](https://zeet-apps.github.io/beta/) lists Ragafy, ZeetRec
 
 Landing page: <https://zeet-apps.github.io/> · Contact: zeetforfun@gmail.com
 
+## App status
+
+Every page states availability per platform with the same labels: **Live**, **Public beta**, **Closed beta**, **Coming
+soon**. The table of what is where is `STATUS` in [scripts/check_site.py](scripts/check_site.py): change it first when a
+release changes availability, then fix the pages and run:
+
+```bash
+python3 scripts/check_site.py
+```
+
+`release site publish` (release-tools) rewrites an app's landing card as plain text, dropping its image and status.
+Until that is fixed, copy changed pages into this repository and commit them here.
+
 ## Layout
 
 ```

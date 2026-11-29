@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beta testing | Zeet Apps</title>
-<meta name="description" content="Try upcoming Zeet Apps before they are released and tell me what to improve. Closed testing on Android and public TestFlight betas on iPhone.">
+<meta name="description" content="Join Zeet Apps betas and tell me what to improve. Closed testing on Android and public TestFlight betas on iPhone.">
 <style>
-  :root { --page:#F4EDE2; --card:#FBF7F0; --ink:#2B2520; --muted:#625950; --heading:#1B3F3B; --accent:#1F5A55; --line:#DCD1C0; --onaccent:#FFFFFF; --hero1:#E6F0EA; --hero2:#F4EDE2; --warm:#B5651D; --chip:#E4EEE9; --chipink:#1B3F3B; }
+  :root { --page:#F4EDE2; --card:#FBF7F0; --ink:#2B2520; --muted:#625950; --heading:#1B3F3B; --accent:#1F5A55; --line:#DCD1C0; --onaccent:#FFFFFF; --hero1:#E6F0EA; --hero2:#F4EDE2; --warm:#9C5416; --chip:#E4EEE9; --chipink:#1B3F3B; }
   @media (prefers-color-scheme: dark) {
     :root { --page:#132120; --card:#1C2C2A; --ink:#ECE4D6; --muted:#B8AE9F; --heading:#F1E6D0; --accent:#7FC4B7; --line:#334542; --onaccent:#132120; --hero1:#1B3532; --hero2:#132120; --warm:#E3A261; --chip:#26403C; --chipink:#CFE9E2; }
   }
@@ -42,12 +42,16 @@
   .card { display:block; }
   .app { cursor:default; }
   .app:hover { transform:none; box-shadow:none; }
-  .actions { display:flex; flex-wrap:wrap; gap:10px; margin:8px 0 6px; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:8px 0 6px; }
+  .actions b { min-width:70px; font-size:14px; color:var(--heading); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
+  .chip.soon { background:transparent; border:1px dashed var(--muted); color:var(--muted); }
   .btn { padding:8px 16px; }
   .small { font-size:14px; margin:6px 0 0; }
   .steps { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); margin:0; padding:0; list-style:none; }
   .steps li { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:16px; }
   .steps strong { color:var(--heading); display:block; font-family:Lora,Georgia,serif; font-size:18px; }
+  @media (max-width:520px) { .app { flex-direction:column; } }
 </style>
 </head>
 <body>
@@ -55,7 +59,7 @@
   <div class="wrap">
     <p class="eyebrow">Zeet Apps · Beta testing</p>
     <h1>Help shape what's next</h1>
-    <p class="lead">Try apps before they are released and tell me what felt confusing, broken or missing.</p>
+    <p class="lead">Try new apps and features before release, and tell me what felt confusing, broken or missing.</p>
     <a class="btn" href="#apps">Choose an app</a>
   </div>
 </header>
@@ -64,8 +68,8 @@
     <h2 id="how-h">How it works</h2>
     <p class="sub">Free, and you can leave at any time.</p>
     <ul class="steps">
-      <li><strong>Android</strong>First, choose <b>Request Android access</b> and send me the email you use for Google Play. Once I confirm access, choose <b>Join on Android</b>, accept the test, and install the app.</li>
-      <li><strong>iPhone</strong>The TestFlight links below are public. Anyone can join without my approval while spots are available. Open the link on your iPhone and follow Apple’s instructions.</li>
+      <li><strong>Android · Closed beta</strong>First, choose <b>Request access</b> and send me the email you use for Google Play. Once I confirm access, choose <b>Join on Android</b>, accept the test, and install the app.</li>
+      <li><strong>iPhone · Public beta</strong>The TestFlight links below are public. Anyone can join without my approval while spots are available. Open the link on your iPhone and follow Apple’s instructions.</li>
       <li><strong>What I ask</strong>Use the app as you normally would and send me what felt confusing, broken or missing.</li>
     </ul>
   </section>
@@ -73,29 +77,46 @@
     <h2 id="apps-h">Apps you can test</h2>
     <p class="sub">If an iPhone beta is full or you can’t join, <a href="mailto:zeetforfun@gmail.com?subject=TestFlight%20beta%20help">email me</a> and include the app name and what happened.</p>
     <div class="grid">
-      <div class="app" id="ragafy"><img class="thumb" src="../ragafy/icon.png" alt="" width="88" height="88"><span><strong>Ragafy</strong><span class="d">Carnatic lessons you can sing, see and play, with pitch feedback. <a href="../ragafy/">About Ragafy</a></span>
-        <span class="d"><a href="mailto:zeetforfun@gmail.com?subject=Ragafy%20beta%20%28Android%29&body=Hi%2C%20I%20would%20like%20to%20test%20Ragafy%20on%20Android.%0A%0AThe%20email%20I%20use%20for%20Google%20Play%3A%20%0ADevice%20model%20and%20OS%20version%3A%20%0A">Request Android access</a> if you haven’t been invited yet.</span>
-        <span class="actions">
-          <a class="btn" href="https://play.google.com/apps/testing/dev.balaji.music_learning_app">Join on Android</a>
+      <div class="app" id="ragafy"><img class="thumb" src="../ragafy/icon.png" alt="" width="88" height="88"><span><strong>Ragafy Full (beta)</strong><span class="d">Everything in the free app, plus singing with pitch feedback, recordings and a keyboard view. <a href="../ragafy/">About Ragafy</a></span>
+        <span class="chips"><span class="chip beta">Android · Closed beta</span><span class="chip beta">iPhone · Public beta</span></span>
+        <span class="d small">Looking for the free app? <a href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Ragafy Free is live on Google Play</a>; no invitation needed.</span>
+        <span class="actions"><b>Android</b>
+          <a class="btn" href="mailto:zeetforfun@gmail.com?subject=Ragafy%20beta%20%28Android%29&body=Hi%2C%20I%20would%20like%20to%20test%20Ragafy%20on%20Android.%0A%0AThe%20email%20I%20use%20for%20Google%20Play%3A%20%0ADevice%20model%20and%20OS%20version%3A%20%0A">1. Request access</a>
+          <a class="btn ghost" href="https://play.google.com/apps/testing/dev.balaji.music_learning_app">2. Join on Android</a>
+        </span>
+        <span class="actions"><b>iPhone</b>
           <a class="btn" href="https://testflight.apple.com/join/hSA429pU">Join on iPhone</a>
-        </span></span></div>
+        </span>
+        <span class="d small">On Android the beta installs over Ragafy Free. To go back, leave the test, then uninstall and reinstall; uninstalling can erase your practice history.</span>
+      </span></div>
       <div class="app" id="recall"><img class="thumb" src="../recall/images/01-sources.webp" alt="" width="88" height="88"><span><strong>ZeetRecall</strong><span class="d">Save links from any app, add notes and tags, and find them later. <a href="../recall/">About ZeetRecall</a></span>
-        <span class="d"><a href="mailto:zeetforfun@gmail.com?subject=ZeetRecall%20beta%20%28Android%29&body=Hi%2C%20I%20would%20like%20to%20test%20ZeetRecall%20on%20Android.%0A%0AThe%20email%20I%20use%20for%20Google%20Play%3A%20%0ADevice%20model%20and%20OS%20version%3A%20%0A">Request Android access</a> if you haven’t been invited yet.</span>
-        <span class="actions">
-          <a class="btn" href="https://play.google.com/apps/testing/com.zeetapps.journalapp">Join on Android</a>
+        <span class="chips"><span class="chip beta">Android · Closed beta</span><span class="chip beta">iPhone · Public beta</span></span>
+        <span class="actions"><b>Android</b>
+          <a class="btn" href="mailto:zeetforfun@gmail.com?subject=ZeetRecall%20beta%20%28Android%29&body=Hi%2C%20I%20would%20like%20to%20test%20ZeetRecall%20on%20Android.%0A%0AThe%20email%20I%20use%20for%20Google%20Play%3A%20%0ADevice%20model%20and%20OS%20version%3A%20%0A">1. Request access</a>
+          <a class="btn ghost" href="https://play.google.com/apps/testing/com.zeetapps.journalapp">2. Join on Android</a>
+        </span>
+        <span class="actions"><b>iPhone</b>
           <a class="btn" href="https://testflight.apple.com/join/e6rQhamm">Join on iPhone</a>
-        </span></span></div>
+        </span>
+      </span></div>
       <div class="app" id="againlings"><img class="thumb" src="../againlings/images/01-team-up.webp" alt="" width="88" height="88"><span><strong>Againlings</strong><span class="d">A friendly ghost platformer. Every run you finish becomes a ghost that helps in the next. <a href="../againlings/">About Againlings</a></span>
-        <span class="d"><a href="mailto:zeetforfun@gmail.com?subject=Againlings%20beta%20%28Android%29&body=Hi%2C%20I%20would%20like%20to%20test%20Againlings%20on%20Android.%0A%0AThe%20email%20I%20use%20for%20Google%20Play%3A%20%0ADevice%20model%20and%20OS%20version%3A%20%0A">Request Android access</a> if you haven’t been invited yet.</span>
-        <span class="actions">
-          <a class="btn" href="https://play.google.com/apps/testing/org.zeetapps.againlings">Join on Android</a>
+        <span class="chips"><span class="chip beta">Android · Closed beta</span><span class="chip beta">iPhone · Public beta</span></span>
+        <span class="actions"><b>Android</b>
+          <a class="btn" href="mailto:zeetforfun@gmail.com?subject=Againlings%20beta%20%28Android%29&body=Hi%2C%20I%20would%20like%20to%20test%20Againlings%20on%20Android.%0A%0AThe%20email%20I%20use%20for%20Google%20Play%3A%20%0ADevice%20model%20and%20OS%20version%3A%20%0A">1. Request access</a>
+          <a class="btn ghost" href="https://play.google.com/apps/testing/org.zeetapps.againlings">2. Join on Android</a>
+        </span>
+        <span class="actions"><b>iPhone</b>
           <a class="btn" href="https://testflight.apple.com/join/pRqDkV6v">Join on iPhone</a>
-        </span></span></div>
+        </span>
+      </span></div>
       <div class="app" id="tidewatchers"><img class="thumb" src="../tidewatchers/icon.png" alt="" width="88" height="88" loading="lazy"><span><strong>Tidewatchers</strong><span class="d">Guide Mia and Ben through a lantern-lit harbor to the last ferry. <a href="../tidewatchers/">About Tidewatchers</a></span>
-        <span class="d"><a href="mailto:zeetforfun@gmail.com?subject=Tidewatchers%20beta%20%28Android%29&amp;body=Hi%2C%20I%20would%20like%20to%20test%20Tidewatchers%20on%20Android.%0A%0AThe%20email%20I%20use%20for%20Google%20Play%3A%20%0ADevice%20model%20and%20OS%20version%3A%20%0A">Request Android access</a> if you haven’t been invited yet.</span>
-        <span class="actions">
-          <a class="btn" href="https://play.google.com/apps/testing/org.zeetapps.tidewatchers">Join on Android</a>
-          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=org.zeetapps.tidewatchers">Open in Google Play</a>
+        <span class="chips"><span class="chip beta">Android · Closed beta</span><span class="chip soon">iPhone · Coming soon</span></span>
+        <span class="actions"><b>Android</b>
+          <a class="btn" href="mailto:zeetforfun@gmail.com?subject=Tidewatchers%20beta%20%28Android%29&amp;body=Hi%2C%20I%20would%20like%20to%20test%20Tidewatchers%20on%20Android.%0A%0AThe%20email%20I%20use%20for%20Google%20Play%3A%20%0ADevice%20model%20and%20OS%20version%3A%20%0A">1. Request access</a>
+          <a class="btn ghost" href="https://play.google.com/apps/testing/org.zeetapps.tidewatchers">2. Join on Android</a>
+        </span>
+        <span class="actions"><b>iPhone</b>
+          <span class="small">Coming soon</span>
         </span>
         <span class="d small">After you accept the invitation, open Google Play with your approved tester account to install.</span>
       </span></div>

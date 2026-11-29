@@ -76,3 +76,15 @@ Requirement: Show Tidewatchers in the main app grid and on the beta page. Androi
 Requirement: Give visitors a fuller overview of the current Android beta with gameplay details, real screenshots and clear paths to beta access, support and privacy. Keep the app's site source and published copy aligned.
 
 - [x] Added a responsive gameplay overview, three genuine Android beta screenshots, Android access links and the refreshed icon. Python HTMLParser and Pillow checks passed for page links, fragment targets, alt text, image dimensions and byte-for-byte canonical copies. `git diff --check` passed. Next: verify the known URLs after GitHub Pages deploys this commit.
+
+## WEB-017 — Clear availability per platform (2026-11-28)
+
+Requirement: The home, beta and app pages say where each app is Live, in Public beta, in Closed beta or Coming soon,
+and every button works for its audience. Source requirements and the status read from the stores:
+`music_learning_app/docs/P27_SITE_STATUS_TRACKER.md`.
+
+- [x] Status labels per platform; live apps first on the home page; Ragafy Free and Full explained with the iPhone beta
+  link; Android access request before joining; Play link added for Music Note Trainer; links to unlisted Play pages removed.
+
+Evidence: `python3 scripts/check_site.py` failed first (6 of 7), then 7 passed. Local preview viewed at 375 px (light) and
+1100 px (dark); no page scrolls sideways at 375 px. Not published. The Tidewatchers screenshots are from an earlier beta.
