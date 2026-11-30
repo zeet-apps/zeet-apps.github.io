@@ -28,7 +28,7 @@ STATUS = {
     'music-note-trainer': (LIVE, None),
     'recall': (CLOSED, PUBLIC),
     'againlings': (CLOSED, PUBLIC),
-    'tidewatchers': (CLOSED, REVIEW),
+    'tidewatchers': (CLOSED, PUBLIC),
 }
 
 PLAY = 'https://play.google.com/store/apps/details?id='
@@ -122,6 +122,19 @@ class SiteStatus(unittest.TestCase):
                      'iPhone · Public beta', 'erase your practice history'):
             self.assertIn(text, card)
         self.assertIn(PLAY + PACKAGES['ragafy'], hrefs(card))
+
+    def test_review_note_only_while_an_app_is_in_review(self):
+        if any(REVIEW in platforms for platforms in STATUS.values()):
+            return
+        for page in ROOT.rglob('index.html'):
+            html = page.read_text(encoding='utf-8')
+            for text in (AFTER_APPROVAL, REVIEW + '<', 'not accepting testers'):
+                self.assertNotIn(text, html, f'{page.relative_to(ROOT)}')
+
+    def test_home_beta_band_offers_every_public_iphone_beta(self):
+        page = read('index.html')
+        band = page[page.index('<aside class="beta-band"'):page.index('</aside>')]
+        self.assertIn('Try Ragafy Full, ZeetRecall, Againlings and Tidewatchers on Android or iPhone.', band)
 
     def test_tidewatchers_mission_count(self):
         page = read('tidewatchers/index.html')
