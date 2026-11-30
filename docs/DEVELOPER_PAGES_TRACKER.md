@@ -99,7 +99,10 @@ submitted to Beta App Review on 2026-11-28, so the pages say **In review** and t
 approves. Source requirements: `tidewatchers/docs/PHASE25_TRACKER.md`.
 
 - [x] Invitation link and review note on the home, beta and app pages; published.
-- [ ] After approval: change the label to **Public beta** and remove the review note.
+- [x] After approval: change the label to **Public beta** and remove the review note.
 
 Evidence: `python3 scripts/check_site.py` failed first (3), then 7 passed; previewed at 375 px. `ff988b4` is on `main`,
 Pages reported it built and the three changed pages matched the commit.
+
+After approval (2026-11-30): `check_site.py` changed first and failed (4), then 9 passed; previewed at 375 px.
+`12e8ed3` is on `main`, Pages reported it built and the three changed pages matched the commit.

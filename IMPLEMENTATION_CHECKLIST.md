@@ -32,4 +32,4 @@ See docs/DEVELOPER_PAGES_TRACKER.md.
 
 - [x] WEB-017 Clear availability per platform on the home, beta and app pages, with `scripts/check_site.py` (published 2026-11-28)
 
-- [ ] WEB-018 Offer the Tidewatchers iPhone beta on the home, beta and app pages
+- [x] WEB-018 Offer the Tidewatchers iPhone beta on the home, beta and app pages
