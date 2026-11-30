@@ -40,6 +40,8 @@
   .button small { font-weight: 500; font-size: 13px; opacity: .85; }
   .button.primary { background: var(--gold); color: var(--on-gold); }
   .button.secondary { background: rgba(255,255,255,.10); color: #FBF7F0; border: 1px solid rgba(255,255,255,.45); }
+  .hero p.try { margin-top: 18px; font-size: 15px; }
+  .try a { display: inline-block; padding: 4px 0; color: var(--gold); }
 
   .availability { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
   .platform { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 20px; }
@@ -89,9 +91,11 @@
     keyboard, and a free app to hear each lesson and follow it note by note.</p>
     <div class="buttons">
       <a class="button primary" id="google-play" href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Get it on Google Play<small>Android · Ragafy Free · Available now</small></a>
-      <a class="button primary" id="testflight" href="https://testflight.apple.com/join/hSA429pU">Join the iPhone beta<small>TestFlight · Ragafy Full (beta)</small></a>
+      <a class="button primary" id="app-store" href="https://apps.apple.com/app/id6817952468">Download on the App Store<small>iPhone and iPad · Ragafy Free · Available now</small></a>
       <a class="button secondary" id="youtube" href="https://www.youtube.com/@RagafyApp">Watch on YouTube<small>@RagafyApp</small></a>
     </div>
+    <p class="try">Try Ragafy Full (beta): <a id="testflight" href="https://testflight.apple.com/join/hSA429pU">iPhone and iPad on TestFlight</a> ·
+    <a href="../beta/#ragafy">Android access</a></p>
   </header>
 
   <section class="availability" id="availability" aria-label="Where to get Ragafy">
@@ -105,8 +109,8 @@
     <div class="platform">
       <h3>iPhone and iPad</h3>
       <ul>
+        <li><span class="state live">Live</span> <span><b>Ragafy Free</b><a href="https://apps.apple.com/app/id6817952468">Download on the App Store</a></span></li>
         <li><span class="state beta">Public beta</span> <span><b>Ragafy Full</b><a href="https://testflight.apple.com/join/hSA429pU">Join on TestFlight</a></span></li>
-        <li><span class="state soon">Coming soon</span> <span><b>Ragafy Free</b>On the App Store</span></li>
       </ul>
     </div>
   </section>
@@ -125,7 +129,8 @@
   </div>
 
   <h2>The Ragafy app</h2>
-  <p class="lead">Free <a href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">on Google Play</a> for Android; the App Store version is coming soon.
+  <p class="lead">Free <a href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">on Google Play</a> for Android and
+  <a href="https://apps.apple.com/app/id6817952468">on the App Store</a> for iPhone and iPad.
   A video plays at one Sa and tempo; the app plays each lesson at yours.</p>
   <div class="split phone">
     <ul class="points">
@@ -150,7 +155,8 @@
     </ul>
     <p class="lead" style="margin-top:16px">On Android the beta installs over Ragafy Free. To go
     back, leave the test, then uninstall and reinstall; uninstalling can erase your practice
-    history. <a href="../beta/#ragafy">How to join the beta</a></p>
+    history. On iPhone the TestFlight beta also replaces the free app. To go back, delete the app and install it
+    again from the App Store; deleting can erase your practice history. <a href="../beta/#ragafy">How to join the beta</a></p>
   </section>
 
   <section class="card" id="practise">

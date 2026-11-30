@@ -23,7 +23,7 @@ AFTER_APPROVAL = 'opens once Apple approves'
 
 # folder: (Android, iPhone) as shown on the home page cards, in card order.
 STATUS = {
-    'ragafy': (LIVE, PUBLIC),
+    'ragafy': (LIVE, LIVE),
     'zeetquest': (LIVE, LIVE),
     'music-note-trainer': (LIVE, None),
     'recall': (CLOSED, PUBLIC),
@@ -46,6 +46,11 @@ TESTFLIGHT = {
     'againlings': 'https://testflight.apple.com/join/pRqDkV6v',
     'tidewatchers': 'https://testflight.apple.com/join/XbZV762N',
 }
+APP_STORE = {
+    'ragafy': 'https://apps.apple.com/app/id6817952468',
+}
+# Apps whose beta card offers a TestFlight build although the app itself is live.
+FULL_BETA = {'ragafy'}
 
 
 def read(path):
@@ -110,7 +115,8 @@ class SiteStatus(unittest.TestCase):
             join = card.index('2. Join on Android')
             self.assertLess(request, join, folder)
             self.assertIn(f'https://play.google.com/apps/testing/{PACKAGES[folder]}', hrefs(card))
-            self.assertEqual(TESTFLIGHT.get(folder) in hrefs(card), iphone in (PUBLIC, REVIEW), folder)
+            self.assertEqual(TESTFLIGHT.get(folder) in hrefs(card),
+                             iphone in (PUBLIC, REVIEW) or folder in FULL_BETA, folder)
             if iphone == SOON:
                 self.assertIn('Coming soon', card, folder)
             if iphone == REVIEW:
@@ -122,6 +128,17 @@ class SiteStatus(unittest.TestCase):
                      'iPhone · Public beta', 'erase your practice history'):
             self.assertIn(text, card)
         self.assertIn(PLAY + PACKAGES['ragafy'], hrefs(card))
+        self.assertIn(APP_STORE['ragafy'], hrefs(card))
+        self.assertIn('On iPhone the TestFlight beta also replaces', card)
+
+    def test_ragafy_page_offers_both_stores_and_the_full_betas(self):
+        page = read('ragafy/index.html')
+        links = hrefs(page)
+        for link in (APP_STORE['ragafy'], PLAY + PACKAGES['ragafy'], TESTFLIGHT['ragafy'], '../beta/#ragafy'):
+            self.assertIn(link, links)
+        self.assertEqual(re.findall(r'<span class="state[^"]*">([^<]+)</span>', page),
+                         [LIVE, CLOSED, LIVE, PUBLIC])
+        self.assertNotIn('coming soon', page.lower())
 
     def test_review_note_only_while_an_app_is_in_review(self):
         if any(REVIEW in platforms for platforms in STATUS.values()):

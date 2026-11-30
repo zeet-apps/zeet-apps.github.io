@@ -106,3 +106,11 @@ Pages reported it built and the three changed pages matched the commit.
 
 After approval (2026-11-30): `check_site.py` changed first and failed (4), then 9 passed; previewed at 375 px.
 `12e8ed3` is on `main`, Pages reported it built and the three changed pages matched the commit.
+
+## WEB-019 — Ragafy Free live on iPhone (2026-11-30)
+
+Requirement (owner): show the iPhone app as live, with the App Store link, on the home, beta and Ragafy pages.
+Source requirement: ST-R8 in `music_learning_app/docs/P27_SITE_STATUS_TRACKER.md`.
+
+- [ ] App Store link and **Live** status; the Full TestFlight link kept as a beta; published.
+
