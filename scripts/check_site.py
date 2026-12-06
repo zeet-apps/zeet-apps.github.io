@@ -155,8 +155,9 @@ class SiteStatus(unittest.TestCase):
 
     def test_tidewatchers_mission_count(self):
         page = read('tidewatchers/index.html')
-        self.assertIn('30 missions in three story chapters', page)
+        self.assertIn('50 missions in five story chapters', page)
         self.assertNotIn('20 missions', page)
+        self.assertNotIn('30 missions', page)
 
     def test_local_links_and_anchors_resolve(self):
         for page in ROOT.rglob('index.html'):

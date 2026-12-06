@@ -35,3 +35,5 @@ See docs/DEVELOPER_PAGES_TRACKER.md.
 - [x] WEB-018 Offer the Tidewatchers iPhone beta on the home, beta and app pages
 
 - [ ] WEB-019 Show Ragafy Free as live on iPhone with the App Store link
+
+- [x] WEB-020 Tidewatchers page says 50 missions in five story chapters (release 1.2.0)
