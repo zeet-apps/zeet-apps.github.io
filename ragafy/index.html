@@ -9,6 +9,7 @@
 <meta property="og:description" content="Listen and learn with Ragafy Free, or try singing with live pitch feedback in the Ragafy Full beta.">
 <meta property="og:image" content="https://zeet-apps.github.io/ragafy/icon.png">
 <link rel="icon" href="icon.png">
+<script src="guide-tabs.js" defer></script>
 <style>
   :root {
     --page: #132120; --card: #1C2C2A; --ink: #ECE4D6; --muted: #B8AE9F;
@@ -79,6 +80,20 @@
   .guide-index { padding: 18px 22px; margin: 24px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
   .guide-index ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 20px; margin: 0; padding: 0; list-style: none; }
   .guide-index a { display: block; padding: 5px 0; text-underline-offset: 3px; }
+  .guide-index { scroll-margin-top: 16px; }
+  .guide-tab-hint { display: none; }
+  .guide[data-tabs] .guide-index { padding: 10px; margin-bottom: 12px; }
+  .guide[data-tabs] .guide-index ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .guide[data-tabs] .guide-index a {
+    display: flex; align-items: center; min-height: 44px; padding: 8px 12px;
+    border: 1px solid var(--line); border-radius: 9px;
+    color: var(--heading); font-size: 15px; text-decoration: none;
+  }
+  .guide[data-tabs] .guide-index a:hover { border-color: var(--brass); }
+  .guide[data-tabs] .guide-index a[aria-selected="true"] {
+    background: var(--gold); border-color: var(--gold); color: var(--on-gold); font-weight: 700;
+  }
+  .guide[data-tabs] .guide-index a:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
   .guide-screen { padding: 22px 26px; margin: 14px 0; border: 1px solid var(--line); border-radius: 18px; background: var(--card); scroll-margin-top: 16px; }
   .guide-screen:target { border-color: var(--brass); }
   .guide-screen header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; }
@@ -106,6 +121,8 @@
     .hero .tagline { font-size: 21px; }
     .button { width: 100%; }
     .guide-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guide[data-tabs] .guide-index ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding-bottom: 4px; }
+    .guide[data-tabs] .guide-tab-hint { display: block; margin: 0 0 6px; color: var(--muted); font-size: 14px; }
     .guide-with-shot { grid-template-columns: 1fr; gap: 16px; }
     .guide-shot-link { width: min(100%, 184px); justify-self: center; }
     .guide-screen { padding: 20px; }
@@ -183,7 +200,8 @@
       <p class="lead">Find a screen, see what its controls do, and choose what to practise next. <strong>Free + Full beta</strong> means both editions include the screen. Options marked <strong>Full beta</strong> are available in the beta. Select a screenshot to open a larger view.</p>
     </header>
 
-    <nav class="guide-index" aria-label="User Guide screens">
+    <nav class="guide-index" id="guide-index" aria-label="User Guide screens">
+      <p class="guide-tab-hint">Swipe to see more screens</p>
       <ul>
         <li><a href="#guide-find-sa">Getting started and Find my Sa</a></li>
         <li><a href="#guide-lessons">Lessons and Foundations</a></li>
@@ -431,7 +449,7 @@
       </div>
     </article>
 
-    <p class="guide-back"><a href="#user-guide">Back to guide index ↑</a></p>
+    <p class="guide-back"><a href="#guide-index">Back to screen list ↑</a></p>
   </section>
 
   <section id="practise" aria-labelledby="practice-heading">
