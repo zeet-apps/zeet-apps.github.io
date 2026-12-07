@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ragafy – Carnatic lessons you can sing, see and play</title>
-<meta name="description" content="Ragafy: a free app to hear Carnatic lessons and follow them note by note, and lesson videos you can sing along with and play on a keyboard, in every raga and at any Sa.">
-<meta property="og:title" content="Ragafy – Sing it. See it. Play it.">
-<meta property="og:description" content="Carnatic lessons in every raga and at any Sa: videos to sing along with, and a free app to hear each lesson and follow it note by note.">
-<meta property="og:image" content="video.jpg">
+<title>Ragafy – Carnatic vocal practice</title>
+<meta name="description" content="Practise Carnatic swaras between lessons. Ragafy Free offers lesson playback, raga scales and ear training. Try guided singing with pitch feedback in the Ragafy Full beta, with a screen-by-screen user guide.">
+<meta property="og:title" content="Ragafy – Carnatic vocal practice">
+<meta property="og:description" content="Listen and learn with Ragafy Free, or try singing with live pitch feedback in the Ragafy Full beta.">
+<meta property="og:image" content="https://zeet-apps.github.io/ragafy/icon.png">
 <link rel="icon" href="icon.png">
 <style>
   :root {
@@ -25,38 +25,36 @@
   a { color: var(--accent); }
   img { max-width: 100%; height: auto; display: block; }
 
-  .hero { background: var(--teal); margin: 0 -20px; padding: 56px 20px 48px; text-align: center; }
-  .hero img { width: 104px; height: 104px; border-radius: 24px; margin: 0 auto 20px; }
+  .hero { background: var(--teal); margin: 0 -20px; padding: 40px 20px 36px; text-align: center; }
+  .hero img { width: 80px; height: 80px; border-radius: 19px; margin: 0 auto 14px; }
   .hero h1 { font-size: 46px; margin: 0; color: #FBF7F0; }
-  .hero .tagline { font-size: 24px; color: var(--gold); margin: 8px 0 6px; font-weight: 600; }
+  .hero .tagline { font-size: 24px; color: var(--gold); margin: 8px auto 6px; font-weight: 600; }
   .hero p { margin: 0 auto; max-width: 620px; color: #E6EFEC; }
 
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+  h2 { font-size: 28px; margin: 48px 0 12px; }
+  .editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .edition {
+    display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px;
+  }
+  .edition h3 { margin: 0; font-size: 24px; }
+  .status { color: var(--brass); font-weight: 600; font-size: 15px; margin: 4px 0 12px; }
+  .edition .lead { margin-bottom: 8px; }
+  .edition .points { margin-bottom: 18px; }
+  .buttons { display: grid; gap: 10px; margin-top: auto; }
   .button {
     display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-    min-width: 200px; padding: 12px 22px; border-radius: 14px; text-decoration: none;
-    font-weight: 600; line-height: 1.25;
+    padding: 12px 16px; border-radius: 12px; text-align: center; text-decoration: none;
+    font-weight: 600; line-height: 1.3;
   }
-  .button small { font-weight: 500; font-size: 13px; opacity: .85; }
+  .button small { font-weight: 500; font-size: 13px; }
   .button.primary { background: var(--gold); color: var(--on-gold); }
-  .button.secondary { background: rgba(255,255,255,.10); color: #FBF7F0; border: 1px solid rgba(255,255,255,.45); }
-  .hero p.try { margin-top: 18px; font-size: 15px; }
-  .try a { display: inline-block; padding: 4px 0; color: var(--gold); }
+  .button.secondary { border: 1px solid var(--brass); color: var(--heading); }
+  .button:hover { text-decoration: underline; }
+  .beta-details { color: var(--muted); font-size: 15px; margin-top: 16px; }
+  .beta-details summary { color: var(--accent); cursor: pointer; }
+  .beta-details p { margin: 8px 0 0; }
 
-  .availability { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-  .platform { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 20px; }
-  .platform h3 { margin: 0 0 4px; font-size: 20px; }
-  .platform ul { list-style: none; margin: 0; padding: 0; }
-  .platform li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
-  .platform li:first-child { border-top: 0; }
-  .platform b { display: block; color: var(--heading); }
-  .platform a { display: inline-block; padding: 2px 0; }
-  .state { flex: none; min-width: 108px; text-align: center; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; border: 1px solid transparent; }
-  .state.live { background: var(--gold); color: var(--on-gold); }
-  .state.beta { border-color: var(--gold); color: var(--gold); }
-  .state.soon { border-color: var(--muted); border-style: dashed; color: var(--muted); }
-
-  h2 { font-size: 28px; margin: 56px 0 8px; }
   .lead { color: var(--muted); margin: 0 0 20px; max-width: 700px; }
   .split { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: center; }
   .split.phone { grid-template-columns: 1fr 260px; }
@@ -66,119 +64,397 @@
   ul.points li { padding: 10px 0 10px 30px; position: relative; border-bottom: 1px solid var(--line); }
   ul.points li:last-child { border-bottom: 0; }
   ul.points li::before { content: ""; position: absolute; left: 4px; top: 21px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 8px 24px 20px; margin-top: 24px; }
-  .card h2 { margin-top: 20px; font-size: 24px; }
   .ragas { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 14px 0 0; list-style: none; }
   .ragas li { border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; }
   .ragas b { color: var(--heading); display: block; }
   .ragas span { color: var(--muted); font-size: 14px; }
+  .hero .guide-link { margin-top: 18px; }
+  .guide { margin-top: 56px; scroll-margin-top: 20px; }
+  .guide-header h2 { margin-top: 0; }
+  .guide-header strong { color: var(--heading); }
+  .guide-index { padding: 18px 22px; margin: 24px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  .guide-index ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 20px; margin: 0; padding: 0; list-style: none; }
+  .guide-index a { display: block; padding: 5px 0; text-underline-offset: 3px; }
+  .guide-screen { padding: 22px 26px; margin: 14px 0; border: 1px solid var(--line); border-radius: 18px; background: var(--card); scroll-margin-top: 16px; }
+  .guide-screen:target { border-color: var(--brass); }
+  .guide-screen header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; }
+  .guide-screen h3 { margin: 0; font-size: 24px; }
+  .guide-edition { color: var(--accent); font-size: 14px; font-weight: 700; }
+  .guide-edition.beta { color: var(--brass); }
+  .guide-screen p { margin: 0 0 12px; }
+  .guide-screen ul, .guide-screen ol { margin: 0; padding-left: 24px; }
+  .guide-screen li + li { margin-top: 8px; }
+  .guide-screen li::marker { color: var(--brass); }
+  .guide-screen dl { margin: 0; }
+  .guide-screen dt { font-weight: 700; }
+  .guide-screen dd { margin: 0 0 10px; }
+  .guide-with-shot { display: grid; grid-template-columns: minmax(0, 1fr) min(26%, 174px); gap: 24px; align-items: start; }
+  .guide-shot-link { display: block; }
+  .guide-shot-link:hover .guide-shot { border-color: var(--brass); }
+  .guide-shot { border: 1px solid var(--line); border-radius: 18px; width: 100%; }
+  .guide-back { text-align: right; }
+  .video-link { margin-top: 16px; }
+  .practice-note { margin: 16px 0 0; }
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
   @media (max-width: 720px) {
-    .split, .split.phone, .availability { grid-template-columns: 1fr; }
+    .split, .split.phone, .editions { grid-template-columns: 1fr; }
     .hero h1 { font-size: 38px; }
     .hero .tagline { font-size: 21px; }
     .button { width: 100%; }
+    .hero .guide-link { width: auto; }
+    .guide-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guide-with-shot { grid-template-columns: 1fr; gap: 16px; }
+    .guide-shot-link { width: min(100%, 184px); justify-self: center; }
+    .guide-screen { padding: 20px; }
+  }
+  @media (max-width: 480px) {
+    .guide-index ul { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 <main>
   <header class="hero">
-    <img src="icon.png" alt="Ragafy app icon: a pitch curve and a gold dot" width="104" height="104">
+    <img src="icon.png" alt="" width="80" height="80">
     <h1>Ragafy</h1>
-    <div class="tagline">Sing it. See it. Play it.</div>
-    <p>Carnatic lessons in every raga, at any Sa: videos to sing along with and play on a
-    keyboard, and a free app to hear each lesson and follow it note by note.</p>
-    <div class="buttons">
-      <a class="button primary" id="google-play" href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Get it on Google Play<small>Android · Ragafy Free · Available now</small></a>
-      <a class="button primary" id="app-store" href="https://apps.apple.com/app/id6817952468">Download on the App Store<small>iPhone and iPad · Ragafy Free · Available now</small></a>
-      <a class="button secondary" id="youtube" href="https://www.youtube.com/@RagafyApp">Watch on YouTube<small>@RagafyApp</small></a>
-    </div>
-    <p class="try">Try Ragafy Full (beta): <a id="testflight" href="https://testflight.apple.com/join/hSA429pU">iPhone and iPad on TestFlight</a> ·
-    <a href="../beta/#ragafy">Android access</a></p>
+    <p class="tagline">Carnatic vocal practice between lessons</p>
+    <p>Build confidence with swaras. Hear an exercise at your own Sa and tempo,
+    follow the melody note by note, and practise singing with pitch feedback in the Full beta.</p>
+    <a class="button secondary guide-link" href="#user-guide">Open the User Guide</a>
   </header>
 
-  <section class="availability" id="availability" aria-label="Where to get Ragafy">
-    <div class="platform">
-      <h3>Android</h3>
-      <ul>
-        <li><span class="state live">Live</span> <span><b>Ragafy Free</b><a href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Get it on Google Play</a></span></li>
-        <li><span class="state beta">Closed beta</span> <span><b>Ragafy Full</b><a href="../beta/#ragafy">Request access</a></span></li>
-      </ul>
-    </div>
-    <div class="platform">
-      <h3>iPhone and iPad</h3>
-      <ul>
-        <li><span class="state live">Live</span> <span><b>Ragafy Free</b><a href="https://apps.apple.com/app/id6817952468">Download on the App Store</a></span></li>
-        <li><span class="state beta">Public beta</span> <span><b>Ragafy Full</b><a href="https://testflight.apple.com/join/hSA429pU">Join on TestFlight</a></span></li>
-      </ul>
+  <section id="availability" aria-labelledby="app-heading">
+    <h2 id="app-heading">The Ragafy app</h2>
+    <div class="editions">
+      <section class="edition" id="free" aria-labelledby="free-heading">
+        <h3 id="free-heading">Ragafy Free</h3>
+        <p class="status">Available now on Android, iPhone and iPad</p>
+        <p class="lead">Learn exercises by ear and build a daily practice habit.</p>
+        <ul class="points">
+          <li>Listen to lessons from Sarali Varisai through Alankaras on flute or harmonium and follow the swaras on a scrolling pitch guide.</li>
+          <li>Choose your Sa, raga and speed. Loop a lesson or play through the set with a tanpura.</li>
+          <li>Explore the ascending and descending scales of all 72 melakarta ragas. Train your ear with swara quizzes and a short daily session.</li>
+          <li>Find a comfortable Sa and use the pitch dial to check a single swara.</li>
+        </ul>
+        <div class="buttons">
+          <a class="button primary" id="google-play" href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Get it on Google Play<small>Android</small></a>
+          <a class="button primary" id="app-store" href="https://apps.apple.com/app/id6817952468">Download on the App Store<small>iPhone and iPad</small></a>
+        </div>
+      </section>
+      <section class="edition" id="full-beta" aria-labelledby="full-heading">
+        <h3 id="full-heading">Ragafy Full</h3>
+        <p class="status">Available for beta testing</p>
+        <p class="lead">Everything in Free, plus guided singing practice. Free to try during beta.</p>
+        <ul class="points">
+          <li>Sing along and see your pitch against the target swaras in real time.</li>
+          <li>Review each attempt note by note. Optional recordings stay on your device.</li>
+          <li>Follow lessons on an animated keyboard with swaras and fingering.</li>
+          <li>Build your own practice plans and work on specific patterns with Swara Drills.</li>
+        </ul>
+        <div class="buttons">
+          <a class="button secondary" id="testflight" href="https://testflight.apple.com/join/hSA429pU">Join on TestFlight<small>iPhone and iPad public beta</small></a>
+          <a class="button secondary" href="../beta/#ragafy">Request Android beta access<small>Android closed beta</small></a>
+        </div>
+        <details class="beta-details">
+          <summary>Switching between Free and the beta</summary>
+          <p>The beta replaces Ragafy Free on your device. To return to Free on Android, leave the test, then uninstall and reinstall from Google Play. On iPhone or iPad, delete Ragafy and reinstall Ragafy from the App Store. Uninstalling can erase your practice history.</p>
+        </details>
+      </section>
     </div>
   </section>
 
-  <h2>Lesson videos</h2>
-  <p class="lead">Free on YouTube. Each exercise is sung in swaras while the melody flows as a river,
-  the tala cycle moves with it, and the same notes light up on a keyboard.</p>
-  <div class="split">
-    <div class="frame"><img src="video.jpg" alt="A lesson video: the river of the melody above a keyboard with the swara D1 lit" width="1100" height="619"></div>
-    <ul class="points">
-      <li>Sarali, Jantai, Dhattu, Upper and Lower Sthayi Varisai and the Alankaras</li>
-      <li>One exercise per video, and one video per topic with chapters</li>
-      <li>The same exercises in different ragas, with the exact swaras named</li>
-      <li>Sing along, or play along on a keyboard</li>
-    </ul>
-  </div>
+  <section class="guide" id="user-guide" aria-labelledby="guide-heading">
+    <header class="guide-header">
+      <h2 id="guide-heading">Ragafy User Guide</h2>
+      <p class="lead">Find a screen, see what its controls do, and choose what to practise next. <strong>Free + Full beta</strong> means both editions include the screen. Options marked <strong>Full beta</strong> are available in the beta. Select a screenshot to open a larger view.</p>
+    </header>
 
-  <h2>The Ragafy app</h2>
-  <p class="lead">Free <a href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">on Google Play</a> for Android and
-  <a href="https://apps.apple.com/app/id6817952468">on the App Store</a> for iPhone and iPad.
-  A video plays at one Sa and tempo; the app plays each lesson at yours.</p>
-  <div class="split phone">
-    <ul class="points">
-      <li>Hear each lesson on flute or harmonium while the melody moves along a pitch lane</li>
-      <li>Choose your own Sa and tempo, and any of the 72 melakarta ragas</li>
-      <li>A pitch dial for single swaras, raga scales and ear training</li>
-      <li>A short daily session: three lessons to hear and a swara quiz</li>
-      <li>Private: no account, no ads, no tracking; sound from the microphone is not recorded or uploaded</li>
-    </ul>
-    <div class="frame phone"><img src="app.jpg" alt="The Ragafy app playing Sarali Varisai, with the melody on a pitch lane" width="414" height="900"></div>
-  </div>
+    <nav class="guide-index" aria-label="User Guide screens">
+      <ul>
+        <li><a href="#guide-find-sa">Getting started and Find my Sa</a></li>
+        <li><a href="#guide-lessons">Lessons and Foundations</a></li>
+        <li><a href="#guide-lesson-player">Lesson player</a></li>
+        <li><a href="#guide-sing-review">Sing and review</a></li>
+        <li><a href="#guide-daily-session">Today’s session</a></li>
+        <li><a href="#guide-swaras">Swaras and pitch dial</a></li>
+        <li><a href="#guide-ragas">Ragas</a></li>
+        <li><a href="#guide-ear-training">Ear training</a></li>
+        <li><a href="#guide-keyboard">Keyboard</a></li>
+        <li><a href="#guide-practice-settings">Practice bar and settings</a></li>
+        <li><a href="#guide-practice-plans">My practice plans</a></li>
+        <li><a href="#guide-progress">Progress and backups</a></li>
+        <li><a href="#guide-recordings">My recordings</a></li>
+        <li><a href="#guide-settings-profiles">Settings, profiles and help</a></li>
+      </ul>
+    </nav>
 
-  <section id="full-beta">
-    <h2>Ragafy Full (beta)</h2>
-    <p class="lead">Everything in Ragafy Free, plus singing practice. It is free to try during the
-    beta and is not on sale yet.</p>
-    <ul class="points">
-      <li>Sing a lesson and see your pitch against every swara</li>
-      <li>Review each attempt note by note; optional recordings stay on your phone</li>
-      <li>See the lessons on an animated keyboard with swaras and fingering</li>
-      <li>Swara Drills and your own practice plans</li>
-    </ul>
-    <p class="lead" style="margin-top:16px">On Android the beta installs over Ragafy Free. To go
-    back, leave the test, then uninstall and reinstall; uninstalling can erase your practice
-    history. On iPhone the TestFlight beta also replaces the free app. To go back, delete the app and install it
-    again from the App Store; deleting can erase your practice history. <a href="../beta/#ragafy">How to join the beta</a></p>
+    <article class="guide-screen" id="guide-find-sa">
+      <header>
+        <h3>Getting started and Find my Sa</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <p>Sa is your starting pitch. Choosing a comfortable Sa lets you practise the same exercise in a range that suits your voice.</p>
+      <ol>
+        <li>Go through the welcome screens and tap <strong>Start practicing</strong>. You can use the pitch setup on first launch or return to <strong>Settings › Find my Sa</strong> later.</li>
+        <li>Tap <strong>Hum and hold</strong> for three gentle notes. Start with a relaxed hum, then hum a little lower and a little higher.</li>
+        <li>Use <strong>Hear Sa</strong> and <strong>Hear the top note</strong> to check the suggested range. Try <strong>Lower</strong> or <strong>Higher</strong> if needed, then tap <strong>Use this Sa</strong>. You can also skip the check and set Sa from the practice bar.</li>
+      </ol>
+    </article>
+
+    <article class="guide-screen" id="guide-lessons">
+      <header>
+        <h3>Lessons and Foundations</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>Open <strong>Lessons</strong> from the bottom navigation. Select a set, then choose an exercise.</p>
+          <ul>
+            <li><strong>Foundations.</strong> Start with Sa, then Sa–Pa–upper Sa. Under <strong>Hold each swara for</strong>, choose 4, 8 or 12 seconds and follow the countdown.</li>
+            <li><strong>Theory.</strong> Open <strong>Swaras and octaves</strong> to read about notes and registers, or <strong>Thalam</strong> to see how rhythmic cycles are counted.</li>
+            <li><strong>Music Lessons.</strong> Work through Sarali, Jantai, Dhattu, Upper and Lower Sthayi Varisai, and the Saptha Thala Alankaras. You can open any set and return to an earlier one at any time.</li>
+            <li><strong>Full beta.</strong> <strong>Swara Drills</strong> adds short patterns such as holds, steps, skips and leaps. You can listen first, then sing the same drill with feedback.</li>
+          </ul>
+        </div>
+        <a class="guide-shot-link" href="guide-lessons.webp" title="View larger screenshot"><img class="guide-shot" src="guide-lessons.webp" alt="Lessons screen with Today’s session, Foundations and theory cards" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="guide-screen" id="guide-lesson-player">
+      <header>
+        <h3>Lesson player</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>Tap <strong>Play</strong> to hear the exercise and follow the written swaras. The lane shows the melody over time. The swara ladder shows the pitches in the selected raga.</p>
+          <ul>
+            <li><strong>Playback.</strong> Use the previous and next exercise controls to move within a set. <strong>Loop</strong> repeats the current exercise and <strong>Stop</strong> ends playback. Choose <strong>Next lesson</strong> under <strong>After each round</strong> to continue through the set.</li>
+            <li><strong>Sound and rhythm.</strong> Tap the practice bar to change Sa, raga, tempo, speed or reference sound. Turn on <strong>Tanpura</strong> for a drone at your Sa. For lessons with rhythmic notation, the settings show the thalam and its beat grouping.</li>
+            <li><strong>Practise a passage.</strong> Turn on <strong>Lesson overview</strong>, then drag across the small overview to select a passage. Choose <strong>Back to full lesson</strong> when ready.</li>
+            <li><strong>Full beta.</strong> The lesson menu can open the same exercise in <strong>Keyboard</strong>. The practice bar also offers <strong>Classic</strong> and <strong>Raga steps</strong> lane styles alongside <strong>River banks</strong>.</li>
+          </ul>
+        </div>
+        <a class="guide-shot-link" href="guide-lesson.webp" title="View larger screenshot"><img class="guide-shot" src="guide-lesson.webp" alt="Sarali Varisai lesson with a scrolling pitch lane and written swaras" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="guide-screen" id="guide-sing-review">
+      <header>
+        <h3>Sing and review a lesson</h3>
+        <span class="guide-edition beta">Full beta</span>
+      </header>
+      <ol>
+        <li>Play the exercise first. Open <strong>Singing pace</strong> in the practice bar and choose <strong>Follow the beat</strong> for a count-in, or <strong>At your own pace</strong> to sing the phrase and tap <strong>Finish</strong>. Use a slower speed when prompted for pitch feedback.</li>
+        <li>Tap <strong>Sing</strong>. Sing the swara names or use a plain “aa”. If you turn on <strong>Guide</strong> to hear the melody as you sing, use earphones so the microphone can hear your voice clearly.</li>
+        <li>Follow the pitch trace. Green marks an in-tune note, orange a flat or sharp note, and grey a note the app could not hear clearly. Re-attack a repeated swara so each note is distinct.</li>
+        <li>After the attempt, tap a note in the review chart. A point above the centre is sharp and one below is flat. Use <strong>Retry weak notes</strong> to hear and practise just that passage. <strong>After each round</strong> can also open the review, play back the attempt, loop the exercise or start the next lesson.</li>
+      </ol>
+    </article>
+
+    <article class="guide-screen" id="guide-daily-session">
+      <header>
+        <h3>Today’s session</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>From <strong>Lessons</strong>, open <strong>Today’s session</strong>. Tap <strong>Start</strong> beside a step, then return to the list to see your progress. Use <strong>Again</strong> to revisit a finished step.</p>
+          <ul>
+            <li><strong>Free.</strong> A short daily routine with three lessons to hear and an ear-training set. Use the shuffle button for a new selection of listening lessons.</li>
+            <li><strong>Full beta.</strong> The standard routine can include a Sa warm-up, Swara Drills, your current Sarali exercise, a review exercise when available and ear training. An active custom plan can supply the session instead. Choose <strong>Use standard</strong> to switch back.</li>
+          </ul>
+        </div>
+        <a class="guide-shot-link" href="guide-session.webp" title="View larger screenshot"><img class="guide-shot" src="guide-session.webp" alt="Today’s session with a streak display and individual steps to start" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="guide-screen" id="guide-swaras">
+      <header>
+        <h3>Swaras and the pitch dial</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>Open <strong>Swaras</strong> to practise matching one note at a time. Sa, Pa and upper Sa appear as full circles on the dial.</p>
+          <ol>
+            <li>Tap a note, then <strong>Play</strong> to hear a sustained reference.</li>
+            <li>Tap <strong>Listen</strong> and sing or hum. The dial shows the nearest note and whether your pitch is flat (left), centred or sharp (right). Use headphones if you play the reference while listening.</li>
+            <li>Open the practice bar for Sa and octave, note-name format, <strong>Use R3 / D3 names</strong>, reference sound and fine tuning. <strong>Pitch tolerance</strong> offers Relaxed, Standard and Precise settings.</li>
+          </ol>
+        </div>
+        <a class="guide-shot-link" href="guide-swaras.webp" title="View larger screenshot"><img class="guide-shot" src="guide-swaras.webp" alt="Swaras pitch dial with Play and Listen controls" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="guide-screen" id="guide-ragas">
+      <header>
+        <h3>Ragas</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>Open <strong>Ragas</strong> to hear a raga’s arohanam (ascending scale) and avarohanam (descending scale) at your Sa.</p>
+          <ul>
+            <li>Pick a raga from the list or use the arrows to browse the 72 melakartas by chakra and the included janya ragas.</li>
+            <li>Tap <strong>Play</strong> to hear the scale. Watch the current swara light up, and use <strong>Stop</strong> to end playback.</li>
+            <li>Tap the information icon for the raga type, notes on its character and a phrase where supplied. The melakarta guide groups the parent ragas into 12 chakras.</li>
+          </ul>
+        </div>
+        <a class="guide-shot-link" href="guide-ragas.webp" title="View larger screenshot"><img class="guide-shot" src="guide-ragas.webp" alt="Ragas screen showing ascending and descending swaras for Mayamalavagowla" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="guide-screen" id="guide-ear-training">
+      <header>
+        <h3>Ear training</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>Open the <strong>Ear</strong> tab. Use <strong>Exercise</strong> in the practice bar to switch between drills.</p>
+          <ul>
+            <li><strong>Swara quiz.</strong> Hear Sa and a phrase of one to eight swaras. Enter the swaras in order, tap a slot to revise it, then use <strong>Check</strong>. Replay <strong>Your answer</strong> and <strong>Correct phrase</strong> to compare.</li>
+            <li><strong>Other listening drills.</strong> Choose <strong>Higher, lower or same</strong>, <strong>Name the swara</strong>, <strong>Compare close variants</strong> or <strong>Find the changed note</strong>. The practice bar shows difficulty or note duration where applicable.</li>
+            <li><strong>Build your drill.</strong> Choose the swaras that can appear, use a shortcut set, or tap <strong>Shuffle a new set</strong>. Tap <strong>Save as my daily drill</strong> to reuse the configuration.</li>
+            <li><strong>Full beta.</strong> In <strong>Listen and sing back</strong>, hear a phrase with the note names hidden, then sing it. Try turning off <strong>Show the swaras that can appear</strong> for a harder round.</li>
+          </ul>
+        </div>
+        <a class="guide-shot-link" href="guide-ear.webp" title="View larger screenshot"><img class="guide-shot" src="guide-ear.webp" alt="Ear training quiz with numbered answer slots and check controls" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="guide-screen" id="guide-keyboard">
+      <header>
+        <h3>Keyboard</h3>
+        <span class="guide-edition beta">Full beta</span>
+      </header>
+      <p>Open <strong>Keyboard</strong> or choose the keyboard option from a lesson’s menu.</p>
+      <ul>
+        <li>Choose a lesson and tap <strong>Play</strong>. The keys light up with the current swara. The fingering numbers between Sa and upper Sa are for the right hand. <strong>1</strong> is the thumb.</li>
+        <li>Tap any key to hear it and hold it to sustain the sound. Use the practice bar to change Sa, raga, tempo, speed or keyboard sound where available.</li>
+      </ul>
+    </article>
+
+    <article class="guide-screen" id="guide-practice-settings">
+      <header>
+        <h3>Practice bar and settings</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>Tap the bar just above the bottom navigation. It shows your current Sa and, where relevant, raga and tempo. Shared choices carry over to other practice screens.</p>
+          <dl>
+            <dt>Sa and Octave</dt><dd>Adjust the reference note by a semitone or shift it a full octave. The Sa setting also shows the kattai.</dd>
+            <dt>Raga, Tempo and Speed</dt><dd>Choose the scale where supported and adjust beats per minute separately from speed. Lesson speeds 1–4 correspond to 1, 2, 4 and 8 swaras per beat.</dd>
+            <dt>Swara names</dt><dd>Free supports English and Tamil. Full beta adds Telugu, Kannada, Malayalam and Hindi. <strong>Swaras without numbers</strong> uses compact letter forms.</dd>
+            <dt>Screen-specific options</dt><dd>Set the lesson sound or lane here, choose the pitch dial’s tuning options on <strong>Swaras</strong>, or change the exercise, swara set and duration in <strong>Ear training</strong>.</dd>
+          </dl>
+        </div>
+        <a class="guide-shot-link" href="guide-practice.webp" title="View larger screenshot"><img class="guide-shot" src="guide-practice.webp" alt="Practice settings sheet with Sa, Octave, Raga and Tempo controls" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="guide-screen" id="guide-practice-plans">
+      <header>
+        <h3>My practice plans</h3>
+        <span class="guide-edition beta">Full beta</span>
+      </header>
+      <ol>
+        <li>From <strong>Lessons</strong>, open <strong>My practice plans</strong>. Start with a template or tap <strong>New plan</strong>.</li>
+        <li>Choose a daily, weekly or monthly cadence. Tap <strong>Add an exercise</strong> to build your routine from drills, lessons or ear exercises. Set the number of times to practise each item within that period, and drag items to reorder them.</li>
+        <li>Save the plan. Open it to start or repeat a step. Use <strong>Use for Today’s session</strong> to make the plan your daily routine. You can return to the standard session at any time.</li>
+      </ol>
+    </article>
+
+    <article class="guide-screen" id="guide-progress">
+      <header>
+        <h3>Progress and backups</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>Tap the chart icon at the top of the app to open <strong>Progress</strong>. Review practice history and ear results, or reopen <strong>Today’s session</strong>. Full beta also shows pitch patterns and insights when enough sung notes have been measured.</p>
+          <ul>
+            <li><strong>Copy JSON export.</strong> Copy your practice data and save it somewhere safe before changing phones or reinstalling.</li>
+            <li><strong>Import JSON.</strong> Paste an earlier export to bring practice data into the current profile. Recordings are managed separately and are excluded from this export.</li>
+            <li><strong>Delete all training data.</strong> Use this option to clear the current practice history and confirm only if you intend to remove it.</li>
+          </ul>
+        </div>
+        <a class="guide-shot-link" href="guide-progress.webp" title="View larger screenshot"><img class="guide-shot" src="guide-progress.webp" alt="Progress screen with today’s practice and pitch insight panels" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="guide-screen" id="guide-recordings">
+      <header>
+        <h3>My recordings</h3>
+        <span class="guide-edition beta">Full beta</span>
+      </header>
+      <p>Turn on <strong>Settings › Voice › Hear yourself</strong> before singing a lesson to keep the attempt on your device.</p>
+      <ul>
+        <li>Open an attempt from the review screen, <strong>My recordings</strong> in Settings, or the lesson menu. When you open recordings from a lesson, switch between <strong>This lesson</strong> and <strong>All lessons</strong>.</li>
+        <li>In the recording review, use <strong>Play all</strong>, tap a note to select it, then use <strong>Play note</strong> or <strong>Repeat note</strong> to hear that part again.</li>
+        <li>Use the bookmark to save an attempt you want to keep, or delete attempts from the recordings screen. Unsaved attempts are kept temporarily. Your recordings stay on the device.</li>
+      </ul>
+    </article>
+
+    <article class="guide-screen" id="guide-settings-profiles">
+      <header>
+        <h3>Settings, profiles and help</h3>
+        <span class="guide-edition">Free + Full beta</span>
+      </header>
+      <div class="guide-with-shot">
+        <div>
+          <p>Open <strong>Settings</strong> from the top bar.</p>
+          <ul>
+            <li><strong>Voice.</strong> Reopen <strong>Find my Sa</strong>. In Full beta, turn on <strong>Hear yourself</strong> for recordings and <strong>Re-check after singing</strong> to let the app check pitch again after an attempt.</li>
+            <li><strong>Lessons.</strong> Adjust <strong>After each round</strong>, <strong>Play without pause</strong>, <strong>Start next lesson without a wait</strong> and <strong>Count-in click</strong> to suit how you practise.</li>
+            <li><strong>Profiles.</strong> Create a profile for each learner sharing a device. Switch between profiles to keep their settings and history separate. Use a profile’s menu to rename or delete it.</li>
+            <li><strong>Appearance and help.</strong> Choose <strong>System</strong>, <strong>Light</strong> or <strong>Dark</strong>. Tap <strong>How Ragafy works</strong> for the in-app tour, <strong>?</strong> on a practice screen for context, or <strong>Send feedback</strong> to open your email app.</li>
+          </ul>
+        </div>
+        <a class="guide-shot-link" href="guide-settings.webp" title="View larger screenshot"><img class="guide-shot" src="guide-settings.webp" alt="Settings screen with Find my Sa and lesson playback controls" width="480" height="1043" loading="lazy"></a>
+      </div>
+    </article>
+
+    <p class="guide-back"><a href="#user-guide">Back to guide index ↑</a></p>
   </section>
 
-  <section class="card" id="practise">
-    <h2>How to practise</h2>
-    <p>You do not need to sing every exercise in every raga. Learn it well in Mayamalavagowla first,
-    then try it in Shankarabharanam, Kalyani and Kharaharapriya. Between them these four ragas use
-    all twelve notes, so the same pattern trains your ear and voice on every swara. These four are
-    only a suggestion: practise in whichever ragas you like.</p>
-    <ul class="ragas">
-      <li><b>Mayamalavagowla</b><span>S R1 G3 M1 P D1 N3</span></li>
-      <li><b>Shankarabharanam</b><span>S R2 G3 M1 P D2 N3</span></li>
-      <li><b>Kalyani</b><span>S R2 G3 M2 P D2 N3</span></li>
-      <li><b>Kharaharapriya</b><span>S R2 G2 M1 P D2 N2</span></li>
-    </ul>
-    <p class="lead" style="margin-top:16px">Ragafy is a practice companion, not a replacement for a teacher.
-    The lessons are plain notes; gamakas are best learnt from your guru.</p>
+  <section id="practise" aria-labelledby="practice-heading">
+    <h2 id="practice-heading">How to practise</h2>
+    <div class="split phone">
+      <div>
+        <p>Ragafy helps you practise plain swaras between classes. Work with your teacher on gamakas.</p>
+        <p>Learn an exercise in Mayamalavagowla first, then try the same pattern in Shankarabharanam,
+        Kalyani and Kharaharapriya. Together these four ragas cover all twelve notes.
+        These ragas are only a suggestion. Practise in whichever ragas you like.</p>
+        <ul class="ragas">
+          <li><b>Mayamalavagowla</b><span>S R1 G3 M1 P D1 N3</span></li>
+          <li><b>Shankarabharanam</b><span>S R2 G3 M1 P D2 N3</span></li>
+          <li><b>Kalyani</b><span>S R2 G3 M2 P D2 N3</span></li>
+          <li><b>Kharaharapriya</b><span>S R2 G2 M1 P D2 N2</span></li>
+        </ul>
+        <p class="lead practice-note">Ragafy works offline and has no ads, tracking or account requirement.</p>
+      </div>
+      <div class="frame phone"><img src="app.jpg" alt="The Ragafy app showing the pitch guide for Sarali Varisai" width="414" height="900" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="videos" aria-labelledby="videos-heading">
+    <h2 id="videos-heading">Ragafy on YouTube</h2>
+    <div class="split">
+      <div class="frame"><img src="video.jpg" alt="A Ragafy lesson video with a scrolling melody above a keyboard highlighting D1" width="1100" height="619" loading="lazy"></div>
+      <div>
+        <p class="lead">Sing or play along with free Carnatic lesson videos. Follow the swara names,
+        the tala cycle and the notes as they light up on the keyboard.</p>
+        <a class="button secondary video-link" id="youtube" href="https://www.youtube.com/@RagafyApp">Watch on YouTube<small>@RagafyApp</small></a>
+      </div>
+    </div>
   </section>
 
   <footer>
     <a href="privacy/">Privacy policy and support</a> ·
-    <a href="mailto:zeetforfun@gmail.com">zeetforfun@gmail.com</a> ·
-    <a href="https://www.youtube.com/@RagafyApp">YouTube</a>
+    <a href="mailto:zeetforfun@gmail.com">zeetforfun@gmail.com</a>
   </footer>
 </main>
 </body>

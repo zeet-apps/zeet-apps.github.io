@@ -90,10 +90,11 @@ class SiteStatus(unittest.TestCase):
     def test_each_app_page_states_status_and_links_where_to_get_it(self):
         for folder, (android, iphone) in STATUS.items():
             page = read(f'{folder}/index.html')
-            states = re.findall(r'<span class="state[^"]*">([^<]+)</span>', page)
-            for label in (android, iphone):
-                if label:
-                    self.assertIn(label, states, folder)
+            if folder != 'ragafy':
+                states = re.findall(r'<span class="state[^"]*">([^<]+)</span>', page)
+                for label in (android, iphone):
+                    if label:
+                        self.assertIn(label, states, folder)
             links = hrefs(page)
             if android == LIVE:
                 self.assertIn(PLAY + PACKAGES[folder], links, folder)
@@ -133,11 +134,16 @@ class SiteStatus(unittest.TestCase):
 
     def test_ragafy_page_offers_both_stores_and_the_full_betas(self):
         page = read('ragafy/index.html')
-        links = hrefs(page)
-        for link in (APP_STORE['ragafy'], PLAY + PACKAGES['ragafy'], TESTFLIGHT['ragafy'], '../beta/#ragafy'):
-            self.assertIn(link, links)
-        self.assertEqual(re.findall(r'<span class="state[^"]*">([^<]+)</span>', page),
-                         [LIVE, CLOSED, LIVE, PUBLIC])
+        free = page.split('id="free"', 1)[1].split('</section>', 1)[0]
+        full = page.split('id="full-beta"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Available now on Android, iPhone and iPad', free)
+        self.assertIn(PLAY + PACKAGES['ragafy'], hrefs(free))
+        self.assertIn(APP_STORE['ragafy'], hrefs(free))
+        self.assertIn('Available for beta testing', full)
+        self.assertIn('Android closed beta', full)
+        self.assertIn('iPhone and iPad public beta', full)
+        self.assertIn(TESTFLIGHT['ragafy'], hrefs(full))
+        self.assertIn('../beta/#ragafy', hrefs(full))
         self.assertNotIn('coming soon', page.lower())
 
     def test_review_note_only_while_an_app_is_in_review(self):
