@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ragafy – Carnatic vocal practice</title>
-<meta name="description" content="Practise Carnatic swaras between lessons. Ragafy Free offers lesson playback, raga scales and ear training. Try guided singing with pitch feedback in the Ragafy Full beta, with a screen-by-screen user guide.">
+<meta name="description" content="Learn and practise Carnatic music at your own pace. Ragafy Free offers lesson playback, raga scales and ear training. Try guided singing with pitch feedback in the Ragafy Full beta.">
 <meta property="og:title" content="Ragafy – Carnatic vocal practice">
 <meta property="og:description" content="Listen and learn with Ragafy Free, or try singing with live pitch feedback in the Ragafy Full beta.">
 <meta property="og:image" content="https://zeet-apps.github.io/ragafy/icon.png">
@@ -30,6 +30,11 @@
   .hero h1 { font-size: 46px; margin: 0; color: #FBF7F0; }
   .hero .tagline { font-size: 24px; color: var(--gold); margin: 8px auto 6px; font-weight: 600; }
   .hero p { margin: 0 auto; max-width: 620px; color: #E6EFEC; }
+  .hero .hero-note { margin-top: 10px; }
+  .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .hero-meta { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 2px 18px; margin-top: 12px; font-size: 15px; }
+  .hero-meta p { margin: 0; }
+  .hero-meta a { display: inline-block; padding: 4px 0; color: #FBF7F0; text-underline-offset: 3px; }
 
   h2 { font-size: 28px; margin: 48px 0 12px; }
   .editions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -68,7 +73,6 @@
   .ragas li { border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; }
   .ragas b { color: var(--heading); display: block; }
   .ragas span { color: var(--muted); font-size: 14px; }
-  .hero .guide-link { margin-top: 18px; }
   .guide { margin-top: 56px; scroll-margin-top: 20px; }
   .guide-header h2 { margin-top: 0; }
   .guide-header strong { color: var(--heading); }
@@ -101,7 +105,6 @@
     .hero h1 { font-size: 38px; }
     .hero .tagline { font-size: 21px; }
     .button { width: 100%; }
-    .hero .guide-link { width: auto; }
     .guide-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .guide-with-shot { grid-template-columns: 1fr; gap: 16px; }
     .guide-shot-link { width: min(100%, 184px); justify-self: center; }
@@ -118,9 +121,20 @@
     <img src="icon.png" alt="" width="80" height="80">
     <h1>Ragafy</h1>
     <p class="tagline">Carnatic vocal practice</p>
-    <p>Your guru guides your learning. Ragafy is a companion app for practising what you learn in class.
+    <p>Ragafy is your companion for learning and practising Carnatic music at your own pace.
     Hear exercises at your own Sa and tempo, follow the swaras note by note, and try singing with pitch feedback in the Full beta.</p>
-    <a class="button secondary guide-link" href="#user-guide">Open the User Guide</a>
+    <p class="hero-note">Learning with a guru adds personal guidance on vocal technique, gamakas and musical expression.</p>
+    <nav aria-label="Ragafy downloads and resources">
+      <div class="hero-actions">
+        <a class="button primary" href="https://play.google.com/store/apps/details?id=dev.balaji.music_learning_app">Get it on Google Play<small>Android · Ragafy Free</small></a>
+        <a class="button primary" href="https://apps.apple.com/app/id6817952468">Download on the App Store<small>iPhone and iPad · Ragafy Free</small></a>
+        <a class="button secondary" href="https://www.youtube.com/@RagafyApp">Watch on YouTube<small>@RagafyApp</small></a>
+      </div>
+      <div class="hero-meta">
+        <p>Try Ragafy Full (beta) · <a href="https://testflight.apple.com/join/hSA429pU">TestFlight for iPhone and iPad</a> · <a href="../beta/#ragafy">Request Android access</a></p>
+        <a class="guide-link" href="#user-guide">Open the User Guide</a>
+      </div>
+    </nav>
   </header>
 
   <section id="availability" aria-labelledby="app-heading">
@@ -424,7 +438,7 @@
     <h2 id="practice-heading">How to practise</h2>
     <div class="split phone">
       <div>
-        <p>Ragafy helps you practise plain swaras between classes. Work with your teacher on gamakas.</p>
+        <p>Start with plain swaras at a comfortable Sa and speed.</p>
         <p>Learn an exercise in Mayamalavagowla first, then try the same pattern in Shankarabharanam,
         Kalyani and Kharaharapriya. Together these four ragas cover all twelve notes.
         These ragas are only a suggestion. Practise in whichever ragas you like.</p>
